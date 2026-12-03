@@ -42,7 +42,8 @@ export function StickyCta() {
   const visible = ctasInView === 0 && !atWaitlist;
 
   return (
-    <div
+    <aside
+      aria-label={stickyCta.ariaLabel}
       aria-hidden={!visible}
       inert={!visible}
       className={`fixed inset-x-0 bottom-0 z-40 glass-strong rounded-t-3xl border-b-0 px-4 pt-3 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity md:hidden ${
@@ -53,6 +54,6 @@ export function StickyCta() {
       <CtaButton href={stickyCta.href} fullWidth>
         {stickyCta.label}
       </CtaButton>
-    </div>
+    </aside>
   );
 }

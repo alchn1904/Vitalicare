@@ -106,7 +106,7 @@ export function HowItWorks() {
                 </PopIn>
                 <h3 className="mt-5 text-xl font-bold text-ink md:text-2xl">{step.title}</h3>
                 <p className="mt-2 text-muted">{step.description}</p>
-                <div className="mt-6 flex aspect-[4/3] items-center justify-center rounded-2xl bg-accent/70 p-4 md:mt-auto md:pt-4">
+                <div className="mt-6 flex h-44 items-center sm:h-auto sm:aspect-[4/3] justify-center rounded-2xl bg-accent/70 p-4 md:mt-auto md:pt-4">
                   <Illustration label={step.imageAlt} className="h-full w-full" />
                 </div>
               </Reveal>

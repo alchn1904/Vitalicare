@@ -187,6 +187,7 @@ export const prototype = {
     },
     notice: {
       alt: "Aviso tipo mensaje al familiar en el celular",
+      lockTime: "8:15",
       sender: "VitaliCare",
       message:
         "VitaliCare: María no confirmó su pastilla de las 8:00 a. m. hace 15 minutos.",
@@ -358,6 +359,7 @@ export const followUs = {
 
 // Barra CTA pegajosa (móvil)
 export const stickyCta = {
+  ariaLabel: "Acceso rápido a la lista de espera",
   label: "Unirme a la lista de espera",
   href: "#lista-de-espera",
 } as const;

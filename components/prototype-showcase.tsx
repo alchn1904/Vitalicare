@@ -85,8 +85,9 @@ function AlarmScreen() {
 function NoticeScreen() {
   const s = prototype.screens.notice;
   return (
-    <div className="flex h-full flex-col justify-center">
-      <div className="rounded-2xl bg-white p-3">
+    <div className="flex h-full flex-col">
+      <p className="mt-6 text-center text-5xl font-bold tracking-tight text-white">{s.lockTime}</p>
+      <div className="mt-8 rounded-2xl bg-white p-3 shadow-lg shadow-black/20">
         <p className="flex items-center gap-2 text-xs font-bold text-[#315ea9]">
           <span className="size-2.5 rounded-full bg-afternoon" />
           {s.sender}

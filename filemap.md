@@ -28,7 +28,7 @@
 - `app/not-found.tsx` — 404 con marca
 - `components/motion/scroll-progress.tsx` · `parallax-layer.tsx` · `zoom-in.tsx` · `pop-in.tsx` · `spotlight.tsx` — progreso de lectura, parallax, zoom de fotos, resorte de insignias, resplandor de tarjetas (`.spot`)
 - `components/pulse-paths.tsx` · `feature-marquee.tsx` · `gradient-bars.tsx` — fondos decorativos: líneas de pulso del hero, banda marquee de beneficios y barras de color del cierre oscuro (CSS `.pulse-path`, `.marquee*`, `.beam-x`, `.bar-breathe`)
-- `components/compartment-divider.tsx` · `pillbox-illustration.tsx` — marca, franja de firma, SVG del pastillero (tarjeta de vidrio del hero)
+- `components/pillbox-illustration.tsx` — SVG del pastillero (tarjeta de vidrio del hero)
 - `components/illustrations/*` — SVG de los pasos de «Cómo funciona» (la sección abre con un diagrama pastillero → botón → celular con haz animado)
 - `public/images/*.avif` — fotos editoriales (hero, beneficios y lista de espera, generadas con IA; llevan «Representación ilustrativa»); los originales quedan locales en `public/images/src/` (ignorado)
 - `components/motion/reveal.tsx` · `count-up.tsx` · `drawn-underline.tsx` · `ease.ts` — movimiento (Reveal + fallback noscript, contador, subrayado)

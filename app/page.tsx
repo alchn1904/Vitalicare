@@ -1,6 +1,5 @@
 import { BackToTop } from "@/components/back-to-top";
 import { Benefits } from "@/components/benefits";
-import { CompartmentDivider } from "@/components/compartment-divider";
 import { Faq } from "@/components/faq";
 import { FeatureMarquee } from "@/components/feature-marquee";
 import { Hero } from "@/components/hero";
@@ -34,7 +33,6 @@ export default function Home() {
         <PrototypeShowcase />
         {showValidation ? <ValidationStrip /> : null}
         <Pricing />
-        <CompartmentDivider />
         <Faq />
         <WaitlistSection />
       </main>

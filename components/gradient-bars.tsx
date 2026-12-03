@@ -10,7 +10,7 @@ const COLORS = ["from-brand/70", "from-morning/55", "from-afternoon/55", "from-b
 export function GradientBars() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <div className="absolute inset-0 flex items-end gap-1 px-1 opacity-80">
+      <div className="absolute inset-0 flex items-end gap-1 px-1 opacity-70 blur-xl">
         {HEIGHTS.map((height, index) => (
           <span
             key={index}
@@ -25,7 +25,8 @@ export function GradientBars() {
           />
         ))}
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-night via-night/80 to-night/10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-night via-night/70 to-night/20" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-night to-transparent" />
     </div>
   );
 }
