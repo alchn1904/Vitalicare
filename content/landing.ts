@@ -354,4 +354,13 @@ export const stickyCta = {
 export const common = {
   illustrativeNote: "Representación ilustrativa",
   newTab: "(se abre en una pestaña nueva)",
+  backToTop: "Volver arriba",
+} as const;
+
+// Página 404
+export const notFound = {
+  title: "No encontramos esta página",
+  text: "Puede que el enlace haya cambiado. Vuelve al inicio y sigue desde ahí.",
+  cta: "Volver al inicio",
+  href: "/",
 } as const;

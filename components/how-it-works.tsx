@@ -1,6 +1,7 @@
 import { StepAlarm } from "@/components/illustrations/step-alarm";
 import { StepConfirm } from "@/components/illustrations/step-confirm";
 import { StepNotify } from "@/components/illustrations/step-notify";
+import { PopIn } from "@/components/motion/pop-in";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading, headingId } from "@/components/ui/section-heading";
 import { howItWorks } from "@/content/landing";
@@ -32,14 +33,13 @@ export function HowItWorks() {
             return (
               <li key={step.number} className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
                 <Reveal className={reversed ? "md:order-2" : ""}>
-                  <span
-                    aria-hidden="true"
+                  <PopIn
                     className={`flex size-14 items-center justify-center rounded-full text-2xl font-bold ${
                       numberStyles[index % numberStyles.length]
                     }`}
                   >
                     {step.number}
-                  </span>
+                  </PopIn>
                   <h3 className="mt-5 text-2xl font-bold text-ink md:text-3xl">{step.title}</h3>
                   <p className="mt-3 max-w-[32rem] text-muted">{step.description}</p>
                 </Reveal>

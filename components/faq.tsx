@@ -23,7 +23,7 @@ export function Faq() {
 
         <div className="border-t border-line md:col-span-8">
           {faq.items.map((item, index) => (
-            <details key={item.question} open={index === 0} className="group border-b border-line">
+            <details key={item.question} open={index === 0} className="faq-item group border-b border-line">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold text-ink [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
                 <Plus

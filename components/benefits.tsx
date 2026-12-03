@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/motion/reveal";
+import { ZoomIn } from "@/components/motion/zoom-in";
 import { SectionHeading, headingId } from "@/components/ui/section-heading";
 import { capitalizeFirst } from "@/components/ui/text";
 import { benefits, common } from "@/content/landing";
@@ -26,7 +27,7 @@ type Tile = {
 
 const toneStyles: Record<Tone, { card: string; icon: string; text: string }> = {
   white: {
-    card: "glass text-ink",
+    card: "glass spot text-ink",
     icon: "bg-accent text-accent-foreground",
     text: "text-muted",
   },
@@ -85,13 +86,15 @@ export function Benefits() {
 
         <Reveal className="mt-12 md:mt-16">
           <figure className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-accent sm:aspect-[16/7]">
-            <Image
-              src="/images/pastillero-led-cocina.avif"
-              alt={benefits.photoAlt}
-              fill
-              sizes="(min-width: 1152px) 72rem, 100vw"
-              className="object-cover object-[50%_78%]"
-            />
+            <ZoomIn>
+              <Image
+                src="/images/pastillero-led-cocina.avif"
+                alt={benefits.photoAlt}
+                fill
+                sizes="(min-width: 1152px) 72rem, 100vw"
+                className="object-cover object-[50%_78%]"
+              />
+            </ZoomIn>
             <figcaption className="glass absolute left-4 top-4 rounded-full px-3 py-1 text-sm text-ink">
               {common.illustrativeNote}
             </figcaption>

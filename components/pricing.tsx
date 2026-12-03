@@ -21,7 +21,7 @@ export function Pricing() {
               as="li"
               key={card.label}
               delay={index * 0.1}
-              className="glass-strong rounded-card p-6 md:p-8"
+              className="glass-strong spot rounded-card p-6 md:p-8"
             >
               <p className="inline-flex rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
                 {pricing.badge}

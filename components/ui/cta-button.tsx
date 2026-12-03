@@ -16,10 +16,11 @@ type CtaButtonProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children"> 
 };
 
 const base =
-  "relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-card text-center font-bold leading-tight transition-colors duration-200 active:translate-y-px";
+  "relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-card text-center font-bold leading-tight transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-px";
 
 const variants = {
-  primary: "bg-cta text-white hover:bg-cta-hover",
+  primary:
+    "cta-shine bg-cta text-white hover:bg-cta-hover hover:shadow-[0_12px_24px_-12px_rgb(0_127_53/0.6)]",
   secondary:
     "border-2 border-brand bg-white text-brand hover:bg-accent focus-ring-light",
 } as const;

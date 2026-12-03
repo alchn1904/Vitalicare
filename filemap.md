@@ -8,7 +8,7 @@
 - `tsconfig.json` — TypeScript estricto, alias `@/*`
 - `eslint.config.mjs` — ESLint (next core-web-vitals + typescript)
 - `.env.example` — variables de entorno de ejemplo (SPEC §5)
-- `app/globals.css` — tokens Tailwind v4 (`@theme`), base, foco, selección, `.led-pulse`, sistema glass (`glass`, `glass-strong`, `glass-dark`), `.aurora*` y `.float-soft` con fallbacks (sin backdrop-filter, transparencia y movimiento reducidos)
+- `app/globals.css` — tokens Tailwind v4 (`@theme`), base, foco, selección, `.led-pulse`, sistema glass (`glass`, `glass-strong`, `glass-dark`), `.aurora*`, `.float-soft`, entradas (`.rise`, `.settle`, `.pop`, `.zoom-settle`), brillo de CTA (`.cta-shine`), header que se condensa (`.header-pill`) y FAQ animada (`.faq-item`) con fallbacks (sin backdrop-filter, transparencia y movimiento reducidos)
 - `app/layout.tsx` — fuente Atkinson, metadata §6, robots condicional, skip link, MotionProvider, Analytics
 - `app/page.tsx` — página principal (`<main id="contenido">`, compone las secciones)
 - `app/icon.svg` — favicon (corazón de marca con punto LED)
@@ -21,7 +21,12 @@
 - `components/ui/text.ts` — helpers de texto (capitalizar, partir frases)
 - `components/site-header.tsx` · `site-footer.tsx` · `sticky-cta.tsx` — header, footer (redes, legal, contacto) y barra pegajosa móvil
 - `components/hero.tsx` · `problem.tsx` · `how-it-works.tsx` · `benefits.tsx` · `prototype-showcase.tsx` · `validation-strip.tsx` · `pricing.tsx` · `faq.tsx` · `waitlist-section.tsx` — secciones §4.1-4.9 en orden
-- `components/brand-mark.tsx` · `compartment-divider.tsx` · `pillbox-illustration.tsx` — marca, franja de firma, SVG del pastillero (tarjeta de vidrio del hero)
+- `components/brand-mark.tsx` — logo oficial (corazón con pulso de la app + palabra; el pulso se dibuja con `.brand-ecg-line`)
+- `components/header-nav.tsx` — enlaces del header con sección activa (IntersectionObserver)
+- `components/back-to-top.tsx` — botón «volver arriba»
+- `app/not-found.tsx` — 404 con marca
+- `components/motion/scroll-progress.tsx` · `parallax-layer.tsx` · `zoom-in.tsx` · `pop-in.tsx` · `spotlight.tsx` — progreso de lectura, parallax, zoom de fotos, resorte de insignias, resplandor de tarjetas (`.spot`)
+- `components/compartment-divider.tsx` · `pillbox-illustration.tsx` — marca, franja de firma, SVG del pastillero (tarjeta de vidrio del hero)
 - `components/illustrations/*` — SVG de los pasos de «Cómo funciona»
 - `public/images/*.avif` — fotos editoriales (hero, beneficios y lista de espera, generadas con IA; llevan «Representación ilustrativa»); los originales quedan locales en `public/images/src/` (ignorado)
 - `components/motion/reveal.tsx` · `count-up.tsx` · `drawn-underline.tsx` · `ease.ts` — movimiento (Reveal + fallback noscript, contador, subrayado)

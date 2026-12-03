@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useId, useRef, useState, useTransition } from "react";
 import Link from "next/link";
+import { m } from "motion/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 // CircleAlert / CircleCheck / LoaderCircle are the canonical lucide names of
@@ -22,7 +23,7 @@ import {
 const { fields, errors: copyErrors, submitting: SUBMITTING_LABEL } = waitlist;
 
 const inputBase =
-  "block min-h-14 w-full rounded-card border-[1.5px] bg-card px-4 py-3 text-lg text-ink outline-none focus-visible:ring-3 focus-visible:ring-brand focus-visible:ring-offset-2";
+  "block min-h-14 w-full rounded-card border-[1.5px] bg-card px-4 py-3 text-lg text-ink outline-none transition-[border-color,box-shadow] duration-200 focus-visible:ring-3 focus-visible:ring-brand focus-visible:ring-offset-2";
 
 function describedBy(...ids: (string | false | undefined)[]): string | undefined {
   const value = ids.filter(Boolean).join(" ");
@@ -120,7 +121,15 @@ export function WaitlistForm() {
             tabIndex={-1}
             className="flex items-start gap-4 rounded-card border-2 border-brand bg-card p-6 text-lg text-ink outline-none focus-visible:ring-3 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
-            <CircleCheck aria-hidden="true" className="size-8 shrink-0 text-brand" />
+            <m.span
+              aria-hidden="true"
+              className="shrink-0"
+              initial={{ scale: 0.3, rotate: -20, opacity: 0 }}
+              animate={{ scale: 1, rotate: 0, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 260, damping: 12 }}
+            >
+              <CircleCheck className="size-8 text-brand" />
+            </m.span>
             <p className="font-bold">{waitlist.success}</p>
           </div>
         ) : null}

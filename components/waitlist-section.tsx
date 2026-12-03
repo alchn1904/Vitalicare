@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CircleCheck } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
+import { ZoomIn } from "@/components/motion/zoom-in";
 import { SectionHeading, headingId } from "@/components/ui/section-heading";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { common, waitlist } from "@/content/landing";
@@ -11,13 +12,15 @@ function FamilyPhoto() {
 
   return (
     <figure className="relative aspect-[4/5] h-full w-full sm:aspect-[4/3] overflow-hidden md:min-h-[18rem] rounded-[2rem] bg-accent md:aspect-auto">
-      <Image
-        src="/images/familiar-revisando-aviso-celular.avif"
-        alt={waitlist.imageAlt}
-        fill
-        sizes="(min-width: 1152px) 30rem, (min-width: 768px) 40vw, 100vw"
-        className="object-cover object-[40%_30%]"
-      />
+      <ZoomIn>
+        <Image
+          src="/images/familiar-revisando-aviso-celular.avif"
+          alt={waitlist.imageAlt}
+          fill
+          sizes="(min-width: 1152px) 30rem, (min-width: 768px) 40vw, 100vw"
+          className="object-cover object-[40%_30%]"
+        />
+      </ZoomIn>
       <figcaption className="glass absolute left-4 top-4 rounded-full px-3 py-1 text-sm text-ink">
         {common.illustrativeNote}
       </figcaption>
