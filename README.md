@@ -46,8 +46,6 @@ Están en `.env.example`. **Los valores actuales son marcadores**: el equipo deb
 | `NEXT_PUBLIC_PMV_URL` | Enlace al prototipo de la app | `https://vitali-care-pmv.lovable.app/` |
 | `NEXT_PUBLIC_INDEXABLE` | `true` permite indexar en buscadores; cualquier otro valor pone `noindex` y bloquea en `robots.txt` | `false` |
 | `NEXT_PUBLIC_SHOW_VALIDATION` | `true` muestra la franja "Lo que aprendimos en 10 entrevistas" | `false` |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Correo de contacto (footer, páginas legales, JSON-LD) | `hola@vitalicare.pe` (marcador) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número de WhatsApp con código de país, solo dígitos | `51900000000` (marcador) |
 | `RESEND_API_KEY` | Clave de Resend para enviar el aviso al equipo. **Secreto.** Vacía = no se envía correo | vacía |
 | `WAITLIST_NOTIFY_TO` | Correo del equipo que recibe cada registro. Solo servidor | vacía |
 | `WAITLIST_FROM` | Remitente del correo de aviso. Solo servidor | `VitaliCare <onboarding@resend.dev>` |
@@ -77,7 +75,7 @@ El repositorio es `https://github.com/alchn1904/Vitalicare`. No se usa el CLI de
 
 Si alguna falla, no se pasa a producción:
 
-- `grep -rn "51900000000\|hola@vitalicare.pe\|vitalicare.vercel.app" app components content lib` no debe encontrar marcadores sin reemplazar (o el equipo confirma que son los definitivos).
+- `grep -rn "vitalicare.vercel.app" app components content lib` no debe encontrar URLs sin reemplazar (o el equipo confirma que son las definitivas).
 - `grep -rni "lorem\|TODO" app components content` revisado (solo se permite el `TODO` de conexión a base de datos de la Server Action).
 - `npm run build` muestra `/`, `/privacidad` y `/terminos` como estáticas.
 - La auditoría de calidad (SPEC §8) tiene puntaje ≥ 75 y se entregó al equipo.
@@ -94,7 +92,6 @@ Después de desplegar: probar el formulario de punta a punta en un celular real,
 | Enlace del prototipo | `https://vitali-care-pmv.lovable.app/` (versión sin los ajustes recientes) | Alvaro |
 | Indexable o `noindex` | `noindex` | Equipo |
 | Mostrar la franja de validación | oculta hasta confirmar que las 10 entrevistas son reales | Equipo |
-| WhatsApp y correo de contacto reales | marcadores | Equipo |
 | Dominio | `vitalicare.vercel.app` | Equipo |
 | Fotos reales o generadas | ilustración SVG mientras tanto | Alvaro |
 | Repositorio público o privado | privado | Equipo |

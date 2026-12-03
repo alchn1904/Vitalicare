@@ -5,36 +5,41 @@ import { CtaButton } from "@/components/ui/cta-button";
 import { stickyCta } from "@/content/landing";
 
 /**
- * Barra CTA pegajosa (solo < md). Aparece cuando el CTA del hero (`[data-hero-cta]`)
- * sale del viewport y se oculta al llegar a la sección del formulario (o pasarla).
+ * Barra CTA pegajosa (solo < md). Aparece cuando ningún CTA de la página (`main [data-cta]`)
+ * está en pantalla y se oculta al llegar a la sección del formulario (o pasarla):
+ * así nunca se apilan dos botones iguales.
  * Oculta: `aria-hidden` + `inert`, no es enfocable ni clicable.
  */
 export function StickyCta() {
-  const [heroVisible, setHeroVisible] = useState(true);
+  const [ctasInView, setCtasInView] = useState(1);
   const [atWaitlist, setAtWaitlist] = useState(false);
 
   useEffect(() => {
-    const heroCta = document.querySelector("[data-hero-cta]");
+    const ctas = Array.from(document.querySelectorAll("main [data-cta]"));
     const waitlist = document.getElementById(stickyCta.href.slice(1));
-    if (!heroCta && !waitlist) return;
+    if (ctas.length === 0 && !waitlist) return;
 
+    const inView = new Set<Element>();
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target === heroCta) {
-          setHeroVisible(entry.isIntersecting);
-        } else if (entry.target === waitlist) {
+        if (entry.target === waitlist) {
           // Visible o ya por encima del viewport (el usuario está en el formulario o en el footer).
           setAtWaitlist(entry.isIntersecting || entry.boundingClientRect.top < 0);
+        } else if (entry.isIntersecting) {
+          inView.add(entry.target);
+        } else {
+          inView.delete(entry.target);
         }
       }
+      setCtasInView(inView.size);
     });
 
-    if (heroCta) observer.observe(heroCta);
+    ctas.forEach((cta) => observer.observe(cta));
     if (waitlist) observer.observe(waitlist);
     return () => observer.disconnect();
   }, []);
 
-  const visible = !heroVisible && !atWaitlist;
+  const visible = ctasInView === 0 && !atWaitlist;
 
   return (
     <div

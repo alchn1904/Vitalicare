@@ -1,5 +1,5 @@
 import { site } from "@/content/landing";
-import { contactEmail, siteUrl, social } from "@/lib/config";
+import { siteUrl, social } from "@/lib/config";
 
 /**
  * Structured data (SPEC §6): Organization + WebSite only.
@@ -16,7 +16,6 @@ export function JsonLd() {
         name: site.name,
         url: siteUrl,
         logo: `${siteUrl}/icon.svg`,
-        email: contactEmail,
         sameAs: [social.tiktok, social.instagram],
       },
       {

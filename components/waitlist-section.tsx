@@ -3,6 +3,7 @@ import { CircleCheck } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { ZoomIn } from "@/components/motion/zoom-in";
 import { SectionHeading, headingId } from "@/components/ui/section-heading";
+import { SocialFollow } from "@/components/social-follow";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { common, waitlist } from "@/content/landing";
 
@@ -67,6 +68,8 @@ export function WaitlistSection() {
             <WaitlistForm />
           </div>
         </div>
+
+        <SocialFollow />
       </div>
     </section>
   );

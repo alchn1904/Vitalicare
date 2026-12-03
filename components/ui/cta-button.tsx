@@ -40,6 +40,7 @@ export function CtaButton({
   className = "",
   ...rest
 }: CtaButtonProps) {
+  const isPrimary = variant === "primary";
   const classes = [
     base,
     variants[variant],
@@ -52,7 +53,7 @@ export function CtaButton({
     .join(" ");
 
   return (
-    <a href={href} className={classes} {...rest}>
+    <a href={href} className={classes} data-cta={isPrimary ? "" : undefined} {...rest}>
       {children}
       {withStrip ? (
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 flex h-1">

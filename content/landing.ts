@@ -334,14 +334,20 @@ export const footer = {
   social: {
     tiktok: "TikTok",
     instagram: "Instagram",
-    whatsapp: "WhatsApp",
   },
   legalNavLabel: "Legal",
-  contactNavLabel: "Contacto y redes",
-  emailLabel: "Correo",
+  contactNavLabel: "Redes",
   copyrightPrefix: "©",
   academicNote:
     "VitaliCare es un proyecto académico (USIL · Oportunidad de Negocios · Grupo 7). No reemplaza el consejo médico ni es un dispositivo médico certificado.",
+} as const;
+
+// Seguir el proyecto (debajo del formulario)
+export const followUs = {
+  title: "¿Todavía no te decides?",
+  text: "Sigue el proyecto en redes y mira cómo avanza el pastillero.",
+  instagram: "Seguir en Instagram",
+  tiktok: "Seguir en TikTok",
 } as const;
 
 // Barra CTA pegajosa (móvil)

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { footer } from "@/content/landing";
+import { BrandMark } from "@/components/brand-mark";
+import { common, footer } from "@/content/landing";
 import { legalChrome, type LegalDocument, type LegalInline } from "@/content/legal";
 
 const linkClass =
@@ -15,8 +16,9 @@ function Inline({ parts }: { parts: readonly LegalInline[] }): ReactNode {
         {part.label}
       </Link>
     ) : (
-      <a key={key} href={part.href} className={linkClass}>
+      <a key={key} href={part.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
         {part.label}
+        <span className="sr-only"> {common.newTab}</span>
       </a>
     );
   });
@@ -33,7 +35,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
           >
             {legalChrome.backLink}
           </Link>
-          <span className="text-xl font-bold text-brand">{legalChrome.brand}</span>
+          <BrandMark />
         </div>
       </header>
 

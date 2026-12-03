@@ -15,15 +15,16 @@
 - `components/motion/motion-provider.tsx` — MotionConfig (reduced motion) + LazyMotion domAnimation
 - `components/waitlist-form.tsx` — formulario de lista de espera (stub hasta la tarea 3)
 - `content/landing.ts` — TODO el copy tipado (site, nav, hero…footer, stickyCta)
-- `lib/config.ts` — constantes públicas desde env (URLs, flags, contacto, WhatsApp, redes)
+- `lib/config.ts` — constantes públicas desde env (URLs, flags, redes)
 - `components/ui/cta-button.tsx` — botón de acción (verde CTA) y variante secundaria; franja de compartimentos opcional
 - `components/ui/section-heading.tsx` — H2 + apertura de sección
 - `components/ui/text.ts` — helpers de texto (capitalizar, partir frases)
-- `components/site-header.tsx` · `site-footer.tsx` · `sticky-cta.tsx` — header, footer (redes, legal, contacto) y barra pegajosa móvil
+- `components/site-header.tsx` · `site-footer.tsx` · `sticky-cta.tsx` — header, footer (redes, legal) y barra pegajosa móvil (se oculta mientras haya un CTA en pantalla)
 - `components/hero.tsx` · `problem.tsx` · `how-it-works.tsx` · `benefits.tsx` · `prototype-showcase.tsx` · `validation-strip.tsx` · `pricing.tsx` · `faq.tsx` · `waitlist-section.tsx` — secciones §4.1-4.9 en orden
 - `components/brand-mark.tsx` — logo oficial (corazón con pulso de la app + palabra; el pulso se dibuja con `.brand-ecg-line`)
 - `components/header-nav.tsx` — enlaces del header con sección activa (IntersectionObserver)
-- `components/back-to-top.tsx` — botón «volver arriba»
+- `components/back-to-top.tsx` — botón «volver arriba» (solo escritorio)
+- `components/social-follow.tsx` · `components/ui/social-icons.tsx` — tarjeta «seguir el proyecto» bajo el formulario (Instagram y TikTok, únicos canales públicos) e íconos
 - `app/not-found.tsx` — 404 con marca
 - `components/motion/scroll-progress.tsx` · `parallax-layer.tsx` · `zoom-in.tsx` · `pop-in.tsx` · `spotlight.tsx` — progreso de lectura, parallax, zoom de fotos, resorte de insignias, resplandor de tarjetas (`.spot`)
 - `components/compartment-divider.tsx` · `pillbox-illustration.tsx` — marca, franja de firma, SVG del pastillero (tarjeta de vidrio del hero)

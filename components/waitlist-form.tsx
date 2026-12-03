@@ -23,7 +23,7 @@ import {
 const { fields, errors: copyErrors, submitting: SUBMITTING_LABEL } = waitlist;
 
 const inputBase =
-  "block min-h-14 w-full rounded-card border-[1.5px] bg-card px-4 py-3 text-lg text-ink outline-none transition-[border-color,box-shadow] duration-200 focus-visible:ring-3 focus-visible:ring-brand focus-visible:ring-offset-2";
+  "block min-h-14 w-full scroll-mt-28 rounded-card border-[1.5px] bg-card px-4 py-3 text-lg text-ink outline-none transition-[border-color,box-shadow] duration-200 focus-visible:ring-3 focus-visible:ring-brand focus-visible:ring-offset-2";
 
 function describedBy(...ids: (string | false | undefined)[]): string | undefined {
   const value = ids.filter(Boolean).join(" ");
@@ -119,7 +119,7 @@ export function WaitlistForm() {
           <div
             ref={successRef}
             tabIndex={-1}
-            className="flex items-start gap-4 rounded-card border-2 border-brand bg-card p-6 text-lg text-ink outline-none focus-visible:ring-3 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="flex scroll-mt-28 items-start gap-4 rounded-card border-2 border-brand bg-card p-6 text-lg text-ink outline-none focus-visible:ring-3 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             <m.span
               aria-hidden="true"

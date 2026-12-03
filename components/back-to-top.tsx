@@ -25,7 +25,7 @@ export function BackToTop() {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
-      className={`glass-strong fixed bottom-24 right-4 z-40 flex size-12 items-center justify-center rounded-full text-brand transition-[opacity,transform] duration-300 hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none md:bottom-6 md:right-6 ${
+      className={`glass-strong fixed bottom-6 right-6 z-40 hidden size-12 items-center justify-center rounded-full text-brand transition-[opacity,transform] duration-300 hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none md:flex ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

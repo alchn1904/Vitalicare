@@ -2,7 +2,7 @@
  * Copy de /privacidad y /terminos (docs/SPEC.md §7).
  * Borrador técnico pendiente de revisión legal: no es asesoría legal.
  */
-import { contactEmail } from "@/lib/config";
+import { social } from "@/lib/config";
 
 export type LegalLink = {
   readonly label: string;
@@ -37,7 +37,11 @@ export const legalChrome = {
   brand: "VitaliCare",
 } as const;
 
-const email: LegalLink = { label: contactEmail, href: `mailto:${contactEmail}` };
+const instagram: LegalLink = { label: "Instagram (@vitalicare_pe)", href: social.instagram };
+const tiktok: LegalLink = { label: "TikTok (@vitalicare_pe)", href: social.tiktok };
+
+/** Canales de contacto: solo redes sociales del proyecto. */
+const contactChannels: readonly LegalInline[] = [instagram, " o ", tiktok];
 
 const updated = "Última actualización: 30 de octubre de 2026";
 const draftNote = "Borrador pendiente de revisión legal.";
@@ -58,8 +62,8 @@ export const privacy: LegalDocument = {
         {
           type: "paragraph",
           content: [
-            "El equipo del proyecto académico VitaliCare (USIL · Oportunidad de Negocios · Grupo 7). Puedes escribirnos a ",
-            email,
+            "El equipo del proyecto académico VitaliCare (USIL · Oportunidad de Negocios · Grupo 7). Puedes escribirnos por mensaje directo en ",
+            ...contactChannels,
             ".",
           ],
         },
@@ -125,8 +129,8 @@ export const privacy: LegalDocument = {
         {
           type: "paragraph",
           content: [
-            "Para cualquiera de estos pedidos, escríbenos a ",
-            email,
+            "Para cualquiera de estos pedidos, escríbenos por mensaje directo en ",
+            ...contactChannels,
             ". Te respondemos lo antes posible.",
           ],
         },
@@ -241,7 +245,7 @@ export const terms: LegalDocument = {
       blocks: [
         {
           type: "paragraph",
-          content: ["Si tienes preguntas, escríbenos a ", email, "."],
+          content: ["Si tienes preguntas, escríbenos por mensaje directo en ", ...contactChannels, "."],
         },
       ],
     },
