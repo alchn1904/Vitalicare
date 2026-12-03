@@ -151,6 +151,7 @@ export const benefits = {
   ],
   // Micro-texto del botón dibujado en la tarjeta 2 (decorativo)
   buttonLabel: "YA TOMÉ",
+  photoAlt: "Pastillero con tres compartimentos de colores y luz LED sobre una mesa de madera en una cocina",
 } as const satisfies { items: readonly Card[] } & Record<string, unknown>;
 
 // 4.5 Prototipo

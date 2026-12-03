@@ -7,11 +7,12 @@ import {
   WifiOff,
   type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading, headingId } from "@/components/ui/section-heading";
 import { capitalizeFirst } from "@/components/ui/text";
-import { benefits } from "@/content/landing";
+import { benefits, common } from "@/content/landing";
 
 type Tone = "white" | "brand" | "night";
 
@@ -82,7 +83,22 @@ export function Benefits() {
           <SectionHeading id={titleId} title={benefits.title} intro={benefits.intro} />
         </Reveal>
 
-        <ul className="mt-12 grid gap-4 md:mt-16 md:auto-rows-[minmax(12rem,auto)] md:grid-cols-3">
+        <Reveal className="mt-12 md:mt-16">
+          <figure className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-accent sm:aspect-[16/7]">
+            <Image
+              src="/images/pastillero-led-cocina.avif"
+              alt={benefits.photoAlt}
+              fill
+              sizes="(min-width: 1152px) 72rem, 100vw"
+              className="object-cover object-[50%_78%]"
+            />
+            <figcaption className="glass absolute left-4 top-4 rounded-full px-3 py-1 text-sm text-ink">
+              {common.illustrativeNote}
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        <ul className="mt-6 grid gap-4 md:mt-16 md:auto-rows-[minmax(12rem,auto)] md:grid-cols-3">
           {benefits.items.map((item, index) => {
             const tile = tiles[index];
             const tone = toneStyles[tile.tone];
