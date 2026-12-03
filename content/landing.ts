@@ -126,6 +126,12 @@ export const howItWorks = {
         "Si pasan 15, 20 o 30 minutos (tú eliges) sin confirmar, te llega un aviso. Si todo va bien, no te llega nada.",
     },
   ],
+  // Nodos del diagrama del flujo (decorativo; los pasos llevan el texto)
+  flow: {
+    pillbox: "Pastillero",
+    button: "«YA TOMÉ»",
+    family: "Tu celular",
+  },
   // Micro-textos dentro de las ilustraciones de cada paso (decorativos)
   illustrations: {
     alarmCompartment: "Mañana",

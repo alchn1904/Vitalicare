@@ -2,6 +2,7 @@ import { BackToTop } from "@/components/back-to-top";
 import { Benefits } from "@/components/benefits";
 import { CompartmentDivider } from "@/components/compartment-divider";
 import { Faq } from "@/components/faq";
+import { FeatureMarquee } from "@/components/feature-marquee";
 import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
 import { RevealNoscript } from "@/components/motion/reveal";
@@ -26,10 +27,9 @@ export default function Home() {
       <SiteHeader />
       <main id="contenido">
         <Hero />
-        <CompartmentDivider className="pb-12 md:pb-16" />
+        <FeatureMarquee />
         <Problem />
         <HowItWorks />
-        <CompartmentDivider />
         <Benefits />
         <PrototypeShowcase />
         {showValidation ? <ValidationStrip /> : null}

@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ArrowDown, Check, CircleCheck, MapPin } from "lucide-react";
 import { DrawnUnderline } from "@/components/motion/drawn-underline";
 import { ParallaxLayer } from "@/components/motion/parallax-layer";
+import { PulsePaths } from "@/components/pulse-paths";
 import { PillboxIllustration } from "@/components/pillbox-illustration";
 import { CtaButton } from "@/components/ui/cta-button";
 import { common, hero, waitlist } from "@/content/landing";
@@ -71,7 +72,9 @@ function HeroVisual() {
 /** 4.1 Hero. El H1, el subtítulo y el CTA no se animan (LCP y HTML servido). */
 export function Hero() {
   return (
-    <section aria-labelledby={HERO_TITLE_ID} className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 md:pb-20 md:pt-16">
+    <section aria-labelledby={HERO_TITLE_ID} className="relative isolate">
+      <PulsePaths />
+      <div className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 md:pb-20 md:pt-16">
       <div className="grid items-center gap-12 md:grid-cols-[55fr_45fr] md:gap-16">
         <div>
           <p className="glass rise inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-accent-foreground">
@@ -134,6 +137,7 @@ export function Hero() {
         </div>
 
         <HeroVisual />
+      </div>
       </div>
     </section>
   );

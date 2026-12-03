@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CircleCheck } from "lucide-react";
+import { GradientBars } from "@/components/gradient-bars";
 import { Reveal } from "@/components/motion/reveal";
 import { ZoomIn } from "@/components/motion/zoom-in";
 import { SectionHeading, headingId } from "@/components/ui/section-heading";
@@ -52,19 +53,19 @@ export function WaitlistSection() {
     <section
       id={waitlist.id}
       aria-labelledby={titleId}
-      className="relative isolate scroll-mt-24 py-20 md:py-28"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-night py-20 md:py-28"
     >
-      <div aria-hidden="true" className="aurora aurora-soft" />
+      <GradientBars />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <SectionHeading id={titleId} title={waitlist.title} intro={waitlist.intro} />
+          <SectionHeading id={titleId} tone="inverse" title={waitlist.title} intro={waitlist.intro} />
         </Reveal>
 
         <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-6 md:mt-16 md:grid-cols-[45fr_55fr] md:gap-8">
           <Reveal className="order-last md:order-none">
             <FamilyPhoto />
           </Reveal>
-          <div className="glass-strong rounded-[2rem] p-6 md:p-8">
+          <div className="rounded-[2rem] bg-cream p-6 shadow-2xl shadow-black/40 md:p-8">
             <WaitlistForm />
           </div>
         </div>

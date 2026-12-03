@@ -389,3 +389,79 @@ a:focus-visible .brand-ecg-line {
     transition: none;
   }
 }
+
+/* =====================================================================
+   Rediseño v3: líneas de pulso, marquee, haz del diagrama y barras.
+   ===================================================================== */
+@keyframes path-flow {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.pulse-path {
+  stroke-dasharray: 0.16 0.84;
+  animation: path-flow var(--dur, 12s) linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes beam-x {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(420%);
+  }
+}
+
+.beam-x {
+  animation: beam-x 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes bar-breathe {
+  50% {
+    transform: scaleY(0.8);
+  }
+}
+
+.bar-breathe {
+  transform-origin: bottom;
+  animation: bar-breathe var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-path,
+  .marquee-track,
+  .beam-x,
+  .bar-breathe {
+    animation: none !important;
+  }
+
+  .pulse-path {
+    stroke-dasharray: none;
+  }
+
+  .beam-x {
+    display: none;
+  }
+}
