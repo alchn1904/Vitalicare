@@ -25,7 +25,7 @@ type Tile = {
 
 const toneStyles: Record<Tone, { card: string; icon: string; text: string }> = {
   white: {
-    card: "border border-line bg-card text-ink",
+    card: "glass text-ink",
     icon: "bg-accent text-accent-foreground",
     text: "text-muted",
   },
@@ -75,7 +75,8 @@ export function Benefits() {
   const titleId = headingId(benefits.id);
 
   return (
-    <section id={benefits.id} aria-labelledby={titleId} className="scroll-mt-24 py-20 md:py-28">
+    <section id={benefits.id} aria-labelledby={titleId} className="relative isolate scroll-mt-24 py-20 md:py-28">
+      <div aria-hidden="true" className="aurora aurora-soft" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <SectionHeading id={titleId} title={benefits.title} intro={benefits.intro} />

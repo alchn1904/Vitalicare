@@ -106,8 +106,9 @@ export function PrototypeShowcase() {
     <section
       id={prototype.id}
       aria-labelledby={titleId}
-      className="focus-ring-light scroll-mt-24 overflow-hidden bg-brand py-20 text-brand-foreground md:py-28"
+      className="focus-ring-light relative isolate scroll-mt-24 overflow-hidden bg-brand py-20 text-brand-foreground md:py-28"
     >
+      <div aria-hidden="true" className="aurora aurora-brand" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <SectionHeading id={titleId} title={prototype.title} intro={prototype.intro} tone="inverse" />
@@ -132,7 +133,7 @@ export function PrototypeShowcase() {
           </div>
         </Reveal>
 
-        <p className="mx-auto mt-10 flex max-w-xl items-start gap-3 rounded-card border border-brand-foreground/40 p-5 text-brand-foreground">
+        <p className="mx-auto mt-10 flex max-w-xl items-start gap-3 glass-dark rounded-card p-5 text-brand-foreground">
           <MessageSquareText aria-hidden="true" className="mt-1 size-5 shrink-0" />
           <span>{prototype.exampleNotice}</span>
         </p>

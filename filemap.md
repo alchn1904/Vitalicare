@@ -8,7 +8,7 @@
 - `tsconfig.json` — TypeScript estricto, alias `@/*`
 - `eslint.config.mjs` — ESLint (next core-web-vitals + typescript)
 - `.env.example` — variables de entorno de ejemplo (SPEC §5)
-- `app/globals.css` — tokens Tailwind v4 (`@theme`), base, foco, selección, `.led-pulse`
+- `app/globals.css` — tokens Tailwind v4 (`@theme`), base, foco, selección, `.led-pulse`, sistema glass (`glass`, `glass-strong`, `glass-dark`), `.aurora*` y `.float-soft` con fallbacks (sin backdrop-filter, transparencia y movimiento reducidos)
 - `app/layout.tsx` — fuente Atkinson, metadata §6, robots condicional, skip link, MotionProvider, Analytics
 - `app/page.tsx` — página principal (`<main id="contenido">`, compone las secciones)
 - `app/icon.svg` — favicon (corazón de marca con punto LED)
@@ -21,8 +21,9 @@
 - `components/ui/text.ts` — helpers de texto (capitalizar, partir frases)
 - `components/site-header.tsx` · `site-footer.tsx` · `sticky-cta.tsx` — header, footer (redes, legal, contacto) y barra pegajosa móvil
 - `components/hero.tsx` · `problem.tsx` · `how-it-works.tsx` · `benefits.tsx` · `prototype-showcase.tsx` · `validation-strip.tsx` · `pricing.tsx` · `faq.tsx` · `waitlist-section.tsx` — secciones §4.1-4.9 en orden
-- `components/brand-mark.tsx` · `compartment-divider.tsx` · `pillbox-illustration.tsx` — marca, franja de firma, SVG del hero (LED)
-- `components/illustrations/*` — SVG de los pasos y del bloque del formulario
+- `components/brand-mark.tsx` · `compartment-divider.tsx` · `pillbox-illustration.tsx` — marca, franja de firma, SVG del pastillero (tarjeta de vidrio del hero)
+- `components/illustrations/*` — SVG de los pasos de «Cómo funciona»
+- `public/images/*.avif` — fotos editoriales (hero y lista de espera, generadas con IA; llevan «Representación ilustrativa»); los originales quedan locales en `public/images/src/` (ignorado)
 - `components/motion/reveal.tsx` · `count-up.tsx` · `drawn-underline.tsx` · `ease.ts` — movimiento (Reveal + fallback noscript, contador, subrayado)
 - `components/waitlist-form.tsx` — formulario RHF + Zod + Server Action
 - `lib/waitlist-schema.ts` — esquema Zod compartido, tipos y estado del formulario

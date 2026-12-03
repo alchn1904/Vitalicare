@@ -51,6 +51,7 @@ export const hero = {
   secondaryCta: { label: "Ver cómo funciona", href: "#como-funciona" },
   microcopy: "Sin pago ahora · Te escribimos cuando abramos cupos",
   trustLine: "Proyecto en validación con familias de Lima",
+  photoAlt: "Adulta mayor tomando su pastilla en la cocina de su casa",
   illustrationAlt:
     "Pastillero inteligente VitaliCare con tres compartimentos de mañana, tarde y noche",
   // Micro-textos dentro de la ilustración del pastillero (decorativos; el SVG usa illustrationAlt)

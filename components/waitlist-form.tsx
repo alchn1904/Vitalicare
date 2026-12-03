@@ -180,7 +180,7 @@ export function WaitlistForm() {
           </div>
 
           {/* Soy… */}
-          <fieldset aria-describedby={describedBy(roleError && ids.error("role"))}>
+          <fieldset className="min-w-0" aria-describedby={describedBy(roleError && ids.error("role"))}>
             <legend id={ids.roleLegend} className="mb-2 text-lg font-bold text-ink">
               {fields.role.label}
             </legend>

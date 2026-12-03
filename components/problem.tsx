@@ -16,8 +16,9 @@ export function Problem() {
     <section
       id={problem.id}
       aria-labelledby={titleId}
-      className="scroll-mt-24 bg-cream-deep py-20 md:py-28"
+      className="relative isolate scroll-mt-24 py-20 md:py-28"
     >
+      <div aria-hidden="true" className="aurora aurora-soft" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12 md:gap-12">
           <Reveal className="md:col-span-5">
@@ -32,7 +33,7 @@ export function Problem() {
                   as="li"
                   key={card.title}
                   delay={index * 0.1}
-                  className="flex gap-4 rounded-card border border-line bg-card p-5 md:gap-5 md:p-6"
+                  className="glass flex gap-4 rounded-card p-5 md:gap-5 md:p-6"
                 >
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
                     <Icon aria-hidden="true" className="size-6" />

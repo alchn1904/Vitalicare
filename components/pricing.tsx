@@ -8,7 +8,8 @@ export function Pricing() {
   const titleId = headingId(pricing.id);
 
   return (
-    <section id={pricing.id} aria-labelledby={titleId} className="scroll-mt-24 py-20 md:py-28">
+    <section id={pricing.id} aria-labelledby={titleId} className="relative isolate scroll-mt-24 py-20 md:py-28">
+      <div aria-hidden="true" className="aurora aurora-soft" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <SectionHeading id={titleId} title={pricing.title} intro={pricing.intro} />
@@ -20,7 +21,7 @@ export function Pricing() {
               as="li"
               key={card.label}
               delay={index * 0.1}
-              className="rounded-card border border-line bg-card p-6 md:p-8"
+              className="glass-strong rounded-card p-6 md:p-8"
             >
               <p className="inline-flex rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
                 {pricing.badge}

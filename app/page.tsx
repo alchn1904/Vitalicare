@@ -16,7 +16,8 @@ import { showValidation } from "@/lib/config";
 
 export default function Home() {
   return (
-    <>
+    <div className="relative isolate">
+      <div aria-hidden="true" className="aurora aurora-top" />
       <SiteHeader />
       <main id="contenido">
         <Hero />
@@ -35,6 +36,6 @@ export default function Home() {
       <SiteFooter />
       <StickyCta />
       <RevealNoscript />
-    </>
+    </div>
   );
 }
